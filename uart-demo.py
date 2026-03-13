@@ -5,11 +5,17 @@ GPIO.setmode(GPIO.BCM)
 ledPin =17
 GPIO.setup(ledPin, GPIO.OUT)
 
-def send_byte(data):
+def send_byte(data, MSBFirst=False):
     for i in range(8):
-        bit_result = data & (1<<i)
+        shifn = i
+
+        if MSBFirst == True:
+            shifn = (7 - i)
+
+        bit_result = data & (1 << shifn)
+
         if bit_result > 0:
-            bit_result = 1 
+            bit_result = 1
         GPIO.output(ledPin, bit_result)
         time.sleep(0.2)
     
